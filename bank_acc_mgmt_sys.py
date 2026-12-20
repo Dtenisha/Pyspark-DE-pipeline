@@ -33,6 +33,8 @@ class Bank:
             self.transaction_history["successful_transactions"] += 1
             self.balance -= amount # self.balance = self.balance - amount
             return self.balance
+        elif amount <= 0:
+            raise ValueError("Invalid withdrawl amount")
         else:
             self.transaction_history["failed_transactions"] += 1
             raise Exception(f"Savings account minimum balannce cannot be less than {Bank.min_savings_bal} and current account cannot be less than {Bank.min_current_bal}")
